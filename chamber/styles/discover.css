@@ -1,0 +1,224 @@
+
+.discover-main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+.discover-intro {
+    margin-bottom: 1.5rem;
+}
+
+.discover-intro h1 {
+    margin-bottom: 1rem;
+}
+
+.discover-intro p {
+    line-height: 1.6;
+    margin-bottom: 0.75rem;
+}
+
+.visitor-info {
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    background-color: #f1f5f9;
+    color: #202124;
+    border-left: 4px solid #193b70;
+    border-radius: 6px;
+}
+
+.visitor-info p {
+    margin: 0;
+    font-weight: 500;
+}
+
+.discover-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+}
+
+.discover-card {
+    display: grid;
+    grid-template-areas:
+        "title"
+        "photo"
+        "address"
+        "description"
+        "button";
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+    padding: 1rem;
+    background-color: #ffffff;
+    color: #202124;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgb(0 0 0 / 10%);
+    min-width: 0;
+}
+
+.discover-card h2 {
+    grid-area: title;
+    font-size: 1.25rem;
+    color: #193b70;
+    margin: 0;
+}
+
+.discover-card figure {
+    grid-area: photo;
+    margin: 0;
+    overflow: hidden;
+    border-radius: 6px;
+}
+
+.discover-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+}
+
+.discover-card address {
+    grid-area: address;
+    font-size: 0.875rem;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.discover-card p {
+    grid-area: description;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.discover-card .learn-more {
+    grid-area: button;
+    width: 100%;
+    align-self: end;
+    padding: 0.75rem 1rem;
+    min-height: 44px;
+    border: none;
+    border-radius: 6px;
+    background-color: #193b70;
+    color: #ffffff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.discover-card .learn-more:hover {
+    background-color: #122b52;
+}
+
+.discover-card .learn-more:focus-visible,
+.attraction-dialog button:focus-visible,
+.attraction-dialog a:focus-visible {
+    outline: 3px solid #193b70;
+    outline-offset: 3px;
+}
+
+.attraction-dialog {
+    width: min(90%, 550px);
+    max-height: 85vh;
+    box-sizing: border-box;
+    padding: 1.5rem;
+    margin: auto;
+    border: none;
+    border-radius: 10px;
+    background-color: #ffffff;
+    color: #202124;
+}
+
+.attraction-dialog::backdrop {
+    background-color: rgb(0 0 0 / 65%);
+}
+
+.attraction-dialog h2 {
+    color: #193b70;
+    margin: 0 0 1rem;
+}
+
+.attraction-dialog address {
+    font-style: normal;
+    font-weight: 500;
+    margin-bottom: 1rem;
+}
+
+.attraction-dialog p {
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+.attraction-dialog a {
+    display: inline-block;
+    color: #193b70;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.attraction-dialog button {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding: 0.75rem;
+    border: none;
+    border-radius: 6px;
+    background-color: #193b70;
+    color: #ffffff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+@media screen and (min-width: 641px) {
+    .discover-card {
+        grid-template-areas:
+            "title title"
+            "photo address"
+            "photo description"
+            "button button";
+        grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+        align-items: start;
+    }
+}
+
+@media screen and (min-width: 641px) and (hover: hover) and (pointer: fine) {
+    .discover-card img {
+        transition: transform 0.3s ease, filter 0.3s ease;
+    }
+
+    .discover-card img:hover {
+        transform: scale(1.05);
+        filter: brightness(1.1);
+    }
+}
+
+@media screen and (min-width: 1025px) {
+    .discover-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .discover-card {
+        grid-template-areas:
+            "photo title"
+            "photo address"
+            "photo description"
+            "button button";
+        grid-template-columns: minmax(0, 42%) minmax(0, 1fr);
+        grid-template-rows: auto auto 1fr auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .discover-card img {
+        transition: none;
+    }
+
+    .discover-card img:hover {
+        transform: none;
+    }
+}

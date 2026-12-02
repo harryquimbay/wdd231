@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Discover Bogotá | Bogotá Chamber of Commerce</title>
+    <meta name="description" content="Discover Bogotá's cultural landmarks, natural attractions, historical sites, and business destinations with the Bogotá Chamber of Commerce.">
+    <meta name="author" content="Harry Quimbay">
+
+    <meta property="og:title" content="Discover Bogotá | Bogotá Chamber of Commerce">
+    <meta property="og:description" content="Explore Bogotá's culture, history, natural attractions, and business opportunities.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://harryquimbay.github.io/wdd231/chamber/discover.html">
+    <meta property="og:image" content="https://harryquimbay.github.io/wdd231/chamber/images/bgta_hero.webp">
+
+    <link rel="icon" href="images/bgt_favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Encode+Sans+Expanded:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles/normalize.css">
+    <link rel="stylesheet" href="styles/small.css">
+    <link rel="stylesheet" href="styles/larger.css">
+    <link rel="stylesheet" href="styles/discover.css">
+
+    <script src="scripts/navigation.js" defer></script>
+    <script src="scripts/dates.js" defer></script>
+    <script src="scripts/discover.js" type="module"></script>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-content">
+            <a class="branding" href="index.html" aria-label="Bogotá Chamber of Commerce home">
+                <img src="images/bgt_logo.svg" alt="Bogotá Chamber of Commerce logo" width="48" height="48">
+                <div class="brand-text">
+                    <strong>Bogotá</strong>
+                    <span>Chamber of Commerce</span>
+                </div>
+            </a>
+
+            <button id="menu" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navigation">
+                ☰
+            </button>
+        </div>
+
+        <nav id="navigation" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="directory.html">Directory</a>
+            <a href="join.html">Join</a>
+            <a href="discover.html" class="active" aria-current="page">Discover</a>
+        </nav>
+    </header>
+
+    <main class="discover-main">
+        <div class="discover-intro">
+            <h1>Discover Bogotá</h1>
+
+            <p>
+                Explore Colombia's capital and discover its cultural heritage,
+                historical landmarks, natural attractions, and business
+                opportunities.
+            </p>
+
+            <p>
+                Bogotá brings together tradition, innovation, and a diverse
+                community, making it an attractive destination for visitors,
+                entrepreneurs, and businesses.
+            </p>
+        </div>
+
+        <aside class="visitor-info" aria-label="Visitor information">
+            <p id="visit-message" role="status"></p>
+        </aside>
+
+        <div id="discover-cards" class="discover-grid"></div>
+
+        <dialog id="attraction-dialog" class="attraction-dialog" aria-labelledby="dialog-title">
+            <h2 id="dialog-title"></h2>
+            <address id="dialog-address"></address>
+            <p id="dialog-description"></p>
+
+            <a id="dialog-website" href="#">Visit Website</a>
+
+            <button id="close-dialog" type="button">Close</button>
+        </dialog>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div>
+                <h2>Bogotá Chamber of Commerce</h2>
+                <p>Bogotá, Colombia</p>
+                <p>Supporting local businesses and community growth.</p>
+            </div>
+
+            <div class="footer-social">
+                <h2>Connect With Us</h2>
+                <a href="index.html">Home</a>
+                <a href="directory.html">Business Directory</a>
+                <a href="join.html">Membership</a>
+            </div>
+
+            <div class="footer-development">
+                <p>WDD231 Chamber Project</p>
+                <p>&copy; <span id="currentyear"></span> Harry Quimbay</p>
+                <p><span id="lastModified"></span></p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
