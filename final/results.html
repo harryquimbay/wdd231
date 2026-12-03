@@ -1,0 +1,302 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Your Travel Plan | Gaijin Tabi</title>
+
+    <meta name="description" content="Review your personalized Japan travel plan, estimated expenses, selected destinations, and travel budget breakdown.">
+    <meta name="author" content="Harry Quimbay">
+
+    <meta property="og:title" content="Your Travel Plan | Gaijin Tabi">
+    <meta property="og:description" content="Review your personalized travel budget and prepare for your next adventure in Japan.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://harryquimbay.github.io/wdd231/final/results.html">
+    <meta property="og:image" content="https://harryquimbay.github.io/wdd231/final/images/hero-japan.webp">
+    <meta property="og:image:alt" content="Japanese-inspired illustration featuring Mount Fuji">
+    <meta property="og:site_name" content="Gaijin Tabi">
+    <meta property="og:locale" content="en_US">
+
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Encode+Sans+Expanded:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles/base.css">
+    <link rel="stylesheet" href="styles/large.css">
+
+    <script src="scripts/navigation.js" defer></script>
+    <script src="scripts/dates.js" defer></script>
+    <script type="module" src="scripts/results.js"></script>
+</head>
+
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+        <div class="header-container">
+
+            <a class="branding" href="index.html" aria-label="Gaijin Tabi home">
+                <img src="images/logo.svg" alt="" width="60" height="60">
+
+                <div class="brand-text">
+                    <span class="brand-name">GAIJIN TABI</span>
+                    <span class="brand-japanese" lang="ja">外人旅</span>
+                </div>
+            </a>
+
+            <button id="menu"
+                type="button"
+                aria-label="Toggle navigation"
+                aria-expanded="false"
+                aria-controls="navigation">
+                <span aria-hidden="true">&#9776;</span>
+            </button>
+
+            <nav id="navigation" aria-label="Main navigation">
+                <a href="index.html">Home</a>
+                <a href="explore.html">Explore Japan</a>
+                <a href="plan.html" class="active" aria-current="location">Plan Your Trip</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main id="main-content" class="results-main">
+
+        <section class="page-intro" aria-labelledby="results-title">
+
+            <p class="hero-eyebrow">Your journey begins here</p>
+
+            <h1 id="results-title">Your Travel Plan</h1>
+
+            <p>
+                Review your personalized travel preferences and
+                estimated expenses as you prepare for your adventure
+                through Japan.
+            </p>
+
+        </section>
+
+        <p id="results-status" role="status">
+            Preparing your travel plan...
+        </p>
+
+        <section id="results-error"
+            class="empty-state"
+            aria-labelledby="error-title"
+            hidden>
+
+            <h2 id="error-title">Travel Plan Unavailable</h2>
+
+            <p>
+                Your travel information is missing or invalid.
+                Please return to the trip planner and complete
+                all required fields.
+            </p>
+
+            <a href="plan.html" class="button button-primary">
+                Return to Trip Planner
+            </a>
+
+        </section>
+
+        <div id="results-content" hidden>
+
+            <div class="results-layout">
+
+                <section class="trip-summary"
+                    aria-labelledby="summary-title">
+
+                    <h2 id="summary-title">Trip Summary</h2>
+
+                    <dl class="summary-list">
+
+                        <dt>Number of travelers</dt>
+                        <dd id="result-travelers"></dd>
+
+                        <dt>Trip duration</dt>
+                        <dd id="result-duration"></dd>
+
+                        <dt>Accommodation nights</dt>
+                        <dd id="result-nights"></dd>
+
+                        <dt>Hotel rooms</dt>
+                        <dd id="result-rooms"></dd>
+
+                        <dt>Selected destinations</dt>
+                        <dd id="result-destinations"></dd>
+
+                        <dt>Accommodation preference</dt>
+                        <dd id="result-accommodation"></dd>
+
+                        <dt>Food and dining preference</dt>
+                        <dd id="result-food"></dd>
+
+                        <dt>Transportation preference</dt>
+                        <dd id="result-transportation"></dd>
+
+                        <dt>Activity preference</dt>
+                        <dd id="result-activities"></dd>
+
+                        <dt>Available budget</dt>
+                        <dd id="result-budget"></dd>
+
+                    </dl>
+
+                </section>
+
+                <section class="budget-summary"
+                    aria-labelledby="budget-title">
+
+                    <h2 id="budget-title">Estimated Travel Expenses</h2>
+
+                    <dl class="estimate-breakdown">
+
+                        <dt>Accommodation</dt>
+                        <dd id="result-cost-accommodation"></dd>
+
+                        <dt>Food and dining</dt>
+                        <dd id="result-cost-food"></dd>
+
+                        <dt>Local transportation</dt>
+                        <dd id="result-cost-transportation"></dd>
+
+                        <dt>Activities and attractions</dt>
+                        <dd id="result-cost-activities"></dd>
+
+                    </dl>
+
+                    <div class="estimate-total">
+
+                        <p>Total estimated cost</p>
+
+                        <p id="result-total"></p>
+
+                        <span>Japanese Yen (JPY)</span>
+
+                    </div>
+
+                    <div class="budget-metrics">
+
+                        <div class="budget-metric">
+                            <h3>Cost per traveler</h3>
+                            <p id="result-per-person"></p>
+                        </div>
+
+                        <div class="budget-metric">
+                            <h3>Daily group cost</h3>
+                            <p id="result-per-day"></p>
+                        </div>
+
+                    </div>
+
+                    <div id="budget-comparison"
+                        class="budget-comparison"
+                        hidden>
+
+                        <h3>Budget Comparison</h3>
+
+                        <dl class="estimate-breakdown">
+
+                            <dt>Available budget</dt>
+                            <dd id="comparison-budget"></dd>
+
+                            <dt>Estimated expenses</dt>
+                            <dd id="comparison-total"></dd>
+
+                            <dt>Budget difference</dt>
+                            <dd id="comparison-difference"></dd>
+
+                        </dl>
+
+                        <p id="comparison-status"></p>
+
+                    </div>
+
+                    <p class="estimate-notice">
+                        These amounts are illustrative planning estimates.
+                        International flights, intercity transportation,
+                        travel insurance, and shopping are not included.
+                        Actual expenses may vary.
+                    </p>
+
+                </section>
+
+            </div>
+
+            <section class="selected-destinations"
+                aria-labelledby="selected-destinations-title">
+
+                <h2 id="selected-destinations-title">
+                    Explore Your Destinations
+                </h2>
+
+                <p>
+                    Discover attractions in the cities included
+                    in your personalized travel plan.
+                </p>
+
+                <div id="result-destination-grid"
+                    class="destination-grid">
+                </div>
+
+            </section>
+
+            <div class="results-actions">
+
+                <a id="edit-plan"
+                    href="plan.html"
+                    class="button button-primary">
+                    Edit Travel Plan
+                </a>
+
+                <button id="print-plan"
+                    class="button button-secondary"
+                    type="button">
+                    Print Travel Plan
+                </button>
+
+                <a href="explore.html"
+                    class="button button-primary">
+                    Explore More Attractions
+                </a>
+
+            </div>
+
+        </div>
+
+        <noscript>
+            <p>
+                Please enable JavaScript to view your personalized
+                travel plan and budget estimate.
+            </p>
+
+            <a href="plan.html">Return to Trip Planner</a>
+        </noscript>
+
+    </main>
+
+    <footer class="site-footer">
+
+        <div class="footer-container">
+
+            <p>
+                &copy; <span id="currentyear"></span>
+                Gaijin Tabi | Harry Quimbay
+            </p>
+
+            <nav class="footer-links" aria-label="Footer navigation">
+                <a href="attributions.html">Attributions</a>
+            </nav>
+
+            <p id="lastModified"></p>
+
+        </div>
+
+    </footer>
+</body>
+</html>

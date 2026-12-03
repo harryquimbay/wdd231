@@ -1,0 +1,488 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Plan Your Trip | Gaijin Tabi</title>
+
+    <meta name="description" content="Plan your adventure in Japan with our interactive travel budget planner. Estimate accommodation, food, transportation, and activity expenses.">
+    <meta name="author" content="Harry Quimbay">
+
+    <meta property="og:title" content="Plan Your Trip | Gaijin Tabi">
+    <meta property="og:description" content="Create your personalized Japan travel plan and estimate your travel budget before your adventure begins.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://harryquimbay.github.io/wdd231/final/plan.html">
+    <meta property="og:image" content="https://harryquimbay.github.io/wdd231/final/images/hero-japan.webp">
+    <meta property="og:image:alt" content="Japanese-inspired illustration featuring Mount Fuji">
+    <meta property="og:site_name" content="Gaijin Tabi">
+    <meta property="og:locale" content="en_US">
+
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Encode+Sans+Expanded:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles/base.css">
+    <link rel="stylesheet" href="styles/large.css">
+
+    <script src="scripts/navigation.js" defer></script>
+    <script src="scripts/dates.js" defer></script>
+    <script type="module" src="scripts/plan.js"></script>
+</head>
+
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+        <div class="header-container">
+
+            <a class="branding" href="index.html" aria-label="Gaijin Tabi home">
+                <img src="images/logo.svg" alt="" width="60" height="60">
+
+                <div class="brand-text">
+                    <span class="brand-name">GAIJIN TABI</span>
+                    <span class="brand-japanese" lang="ja">外人旅</span>
+                </div>
+            </a>
+
+            <button id="menu"
+                type="button"
+                aria-label="Toggle navigation"
+                aria-expanded="false"
+                aria-controls="navigation">
+                <span aria-hidden="true">&#9776;</span>
+            </button>
+
+            <nav id="navigation" aria-label="Main navigation">
+                <a href="index.html">Home</a>
+                <a href="explore.html">Explore Japan</a>
+                <a href="plan.html" class="active" aria-current="page">Plan Your Trip</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main id="main-content" class="plan-main">
+
+        <section class="page-intro" aria-labelledby="plan-title">
+
+            <p class="hero-eyebrow">Your adventure starts here</p>
+
+            <h1 id="plan-title">Plan Your Trip</h1>
+
+            <p>
+                Turn your dream of visiting Japan into a personalized
+                travel plan. Choose your destinations, travel preferences,
+                and budget to estimate the cost of your next adventure.
+            </p>
+
+        </section>
+
+        <div class="planner-layout">
+
+            <section class="planner-section" aria-labelledby="planner-title">
+
+                <h2 id="planner-title">Create Your Travel Plan</h2>
+
+                <p class="form-instructions">
+                    Complete all required fields to generate your
+                    personalized travel budget estimate.
+                </p>
+
+                <form id="trip-form" action="results.html" method="get">
+
+                    <fieldset>
+
+                        <legend>Trip Information</legend>
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+
+                                <label for="travelers">
+                                    Number of travelers (required)
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="travelers"
+                                    name="travelers"
+                                    min="1"
+                                    max="10"
+                                    step="1"
+                                    value="1"
+                                    required>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="duration">
+                                    Trip duration in days (required)
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="duration"
+                                    name="duration"
+                                    min="1"
+                                    max="90"
+                                    step="1"
+                                    value="7"
+                                    required>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="rooms">
+                                    Number of hotel rooms (required)
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="rooms"
+                                    name="rooms"
+                                    min="1"
+                                    max="10"
+                                    step="1"
+                                    value="1"
+                                    required>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="budget">
+                                    Total available budget in JPY (optional)
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="budget"
+                                    name="budget"
+                                    min="1"
+                                    max="100000000"
+                                    step="1"
+                                    placeholder="Example: 300000">
+
+                            </div>
+
+                        </div>
+
+                    </fieldset>
+
+                    <fieldset>
+
+                        <legend>Destinations</legend>
+
+                        <p id="destination-help" class="field-help">
+                            Select at least one destination.
+                        </p>
+
+                        <div class="destination-options">
+
+                            <label class="checkbox-option">
+                                <input
+                                    type="checkbox"
+                                    name="destinations"
+                                    value="Tokyo"
+                                    aria-describedby="destination-help"
+                                    checked>
+
+                                <span>Tokyo</span>
+                            </label>
+
+                            <label class="checkbox-option">
+                                <input
+                                    type="checkbox"
+                                    name="destinations"
+                                    value="Osaka"
+                                    aria-describedby="destination-help">
+
+                                <span>Osaka</span>
+                            </label>
+
+                            <label class="checkbox-option">
+                                <input
+                                    type="checkbox"
+                                    name="destinations"
+                                    value="Kyoto"
+                                    aria-describedby="destination-help">
+
+                                <span>Kyoto</span>
+                            </label>
+
+                        </div>
+
+                    </fieldset>
+
+                    <fieldset>
+
+                        <legend>Accommodation</legend>
+
+                        <div class="form-group">
+
+                            <label for="accommodation">
+                                Accommodation preference (required)
+                            </label>
+
+                            <select
+                                id="accommodation"
+                                name="accommodation"
+                                required>
+
+                                <option value="budget">
+                                    Budget - ¥6,000 per room/night
+                                </option>
+
+                                <option value="standard" selected>
+                                    Standard - ¥12,000 per room/night
+                                </option>
+
+                                <option value="premium">
+                                    Premium - ¥25,000 per room/night
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </fieldset>
+
+                    <fieldset>
+
+                        <legend>Food and Dining</legend>
+
+                        <div class="form-group">
+
+                            <label for="food">
+                                Dining preference (required)
+                            </label>
+
+                            <select id="food" name="food" required>
+
+                                <option value="budget">
+                                    Budget - ¥2,500 per person/day
+                                </option>
+
+                                <option value="standard" selected>
+                                    Standard - ¥4,500 per person/day
+                                </option>
+
+                                <option value="premium">
+                                    Premium - ¥8,000 per person/day
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </fieldset>
+
+                    <fieldset>
+
+                        <legend>Local Transportation</legend>
+
+                        <div class="form-group">
+
+                            <label for="transportation">
+                                Transportation preference (required)
+                            </label>
+
+                            <select
+                                id="transportation"
+                                name="transportation"
+                                required>
+
+                                <option value="budget">
+                                    Budget - ¥800 per person/day
+                                </option>
+
+                                <option value="standard" selected>
+                                    Standard - ¥1,500 per person/day
+                                </option>
+
+                                <option value="premium">
+                                    Premium - ¥4,000 per person/day
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </fieldset>
+
+                    <fieldset>
+
+                        <legend>Activities and Attractions</legend>
+
+                        <div class="form-group">
+
+                            <label for="activities">
+                                Activity preference (required)
+                            </label>
+
+                            <select
+                                id="activities"
+                                name="activities"
+                                required>
+
+                                <option value="budget">
+                                    Budget - ¥1,000 per person/day
+                                </option>
+
+                                <option value="standard" selected>
+                                    Standard - ¥3,000 per person/day
+                                </option>
+
+                                <option value="premium">
+                                    Premium - ¥7,000 per person/day
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </fieldset>
+
+                    <div class="form-actions">
+
+                        <button
+                            class="button button-primary"
+                            type="submit">
+                            Generate My Travel Plan
+                        </button>
+
+                        <button
+                            class="button button-secondary"
+                            type="reset">
+                            Reset Form
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+            <aside class="planner-sidebar" aria-labelledby="estimate-title">
+
+                <section class="estimate-card">
+
+                    <h2 id="estimate-title">Your Estimated Budget</h2>
+
+                    <p class="estimate-description">
+                        Your estimated travel expenses will update
+                        as you customize your trip.
+                    </p>
+
+                    <dl class="estimate-breakdown">
+
+                        <dt>Accommodation</dt>
+                        <dd id="estimate-accommodation">¥0</dd>
+
+                        <dt>Food and dining</dt>
+                        <dd id="estimate-food">¥0</dd>
+
+                        <dt>Local transportation</dt>
+                        <dd id="estimate-transportation">¥0</dd>
+
+                        <dt>Activities</dt>
+                        <dd id="estimate-activities">¥0</dd>
+
+                    </dl>
+
+                    <div class="estimate-total">
+
+                        <p>Estimated total</p>
+
+                        <p id="estimate-total"
+                            aria-live="polite"
+                            aria-atomic="true">
+                            ¥0
+                        </p>
+
+                        <span>Japanese Yen (JPY)</span>
+
+                    </div>
+
+                    <p id="budget-status" role="status"></p>
+
+                    <p class="estimate-notice">
+                        These amounts are illustrative planning estimates,
+                        not live prices. International flights, intercity
+                        transportation, travel insurance, and shopping
+                        are not included.
+                    </p>
+
+                    <noscript>
+                        <p>
+                            Enable JavaScript to calculate your estimated
+                            travel expenses.
+                        </p>
+                    </noscript>
+
+                </section>
+
+                <section class="travel-tips">
+
+                    <h2>Travel Planning Tips</h2>
+
+                    <ul>
+                        <li>
+                            Book accommodation early during cherry
+                            blossom season and major holidays.
+                        </li>
+
+                        <li>
+                            Compare transportation passes based on
+                            your planned destinations.
+                        </li>
+
+                        <li>
+                            Set aside additional money for unexpected
+                            expenses and emergencies.
+                        </li>
+
+                        <li>
+                            Check attraction websites for current
+                            admission prices and opening hours.
+                        </li>
+                    </ul>
+
+                    <a href="explore.html" class="button button-primary">
+                        Explore Attractions
+                    </a>
+
+                </section>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <footer class="site-footer">
+
+        <div class="footer-container">
+
+            <p>
+                &copy; <span id="currentyear"></span>
+                Gaijin Tabi | Harry Quimbay
+            </p>
+
+            <nav class="footer-links" aria-label="Footer navigation">
+                <a href="attributions.html">Attributions</a>
+            </nav>
+
+            <p id="lastModified"></p>
+
+        </div>
+
+    </footer>
+</body>
+</html>

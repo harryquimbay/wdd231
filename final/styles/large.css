@@ -1,0 +1,692 @@
+
+@media screen and (min-width: 641px) {
+    .header-container {
+        padding: 1rem 1.5rem;
+    }
+
+    .home-main {
+        padding: 2rem 1.5rem 3rem;
+    }
+
+    .hero {
+        padding: 2rem;
+        gap: 1.75rem;
+    }
+
+    .hero-image img {
+        max-width: 500px;
+    }
+
+    .hero-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .hero-actions .button {
+        flex: 1;
+    }
+
+    .destination-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+    }
+
+    .destination-card {
+        padding: 0.65rem;
+    }
+
+    .destination-content {
+        gap: 0.5rem;
+    }
+
+    .destination-name h3 {
+        font-size: 1.05rem;
+    }
+
+    .destinations {
+        margin-top: 2.5rem;
+    }
+
+    .footer-container {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem 2rem;
+    }
+}
+
+@media screen and (min-width: 900px) {
+    .header-container {
+        flex-wrap: nowrap;
+        padding: 1rem 2rem;
+        gap: 2rem;
+    }
+
+    #menu {
+        display: none;
+    }
+
+    #navigation {
+        display: flex;
+        flex-direction: row;
+        flex-basis: auto;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    #navigation a {
+        justify-content: center;
+        padding: 0.65rem 1rem;
+        white-space: nowrap;
+    }
+
+    .home-main {
+        padding: 2.5rem 2rem 3rem;
+    }
+
+    .hero {
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+        grid-template-areas:
+            "content image"
+            "actions image";
+        align-items: center;
+        column-gap: 2rem;
+        row-gap: 1.5rem;
+        padding: 2.5rem;
+    }
+
+    .hero-content {
+        gap: 1rem;
+        align-self: end;
+    }
+
+    .hero-eyebrow {
+        font-size: 0.85rem;
+    }
+
+    .hero-description {
+        font-size: 1rem;
+    }
+
+    .hero-image img {
+        max-width: 100%;
+    }
+
+    .hero-actions {
+        align-self: start;
+    }
+
+    .hero-actions .button {
+        flex: 0 1 auto;
+    }
+
+    .destination-grid {
+        gap: 1.5rem;
+    }
+
+    .destination-card {
+        padding: 1rem;
+    }
+
+    .destination-name h3 {
+        font-size: 1.2rem;
+    }
+
+    .destination-content {
+        padding: 1rem 0.25rem 0.25rem;
+    }
+
+    .destinations {
+        margin-top: 3rem;
+    }
+
+    .footer-container {
+        justify-content: space-between;
+        padding: 1.5rem 2rem;
+    }
+}
+
+@media screen and (min-width: 1200px) {
+    .hero {
+        padding: 3rem;
+        column-gap: 3rem;
+    }
+
+    .hero-content {
+        gap: 1.25rem;
+    }
+
+    .hero-description {
+        font-size: 1.05rem;
+    }
+
+    .hero-actions {
+        gap: 1rem;
+    }
+
+    .hero-actions .button {
+        padding: 0.85rem 1.5rem;
+    }
+
+    .destination-grid {
+        gap: 2rem;
+    }
+
+    .destination-name h3 {
+        font-size: 1.3rem;
+    }
+}
+
+@media screen and (min-width: 900px) and (hover: hover) and (pointer: fine) {
+    .destination-card {
+        transition: transform 0.25s ease,
+            box-shadow 0.25s ease;
+    }
+
+    .destination-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 20px rgba(32, 33, 36, 0.12);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .destination-card {
+        transition: none;
+    }
+
+    .destination-card:hover {
+        transform: none;
+    }
+}
+
+
+
+@media screen and (min-width: 641px) {
+    .explore-main {
+        padding: 2rem 1.5rem 3rem;
+    }
+
+    .page-intro {
+        padding: 2rem;
+        gap: 1rem;
+    }
+
+    .page-intro > p:last-child {
+        font-size: 1rem;
+    }
+
+    .filter-panel {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem;
+        padding: 1.5rem;
+    }
+
+    .filter-actions {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .filter-actions .button {
+        flex: 1;
+    }
+
+    .attractions-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.5rem;
+    }
+
+    .attraction-card {
+        padding: 1rem;
+    }
+
+    .attraction-content {
+        padding: 1rem 0.25rem 0.25rem;
+    }
+
+    #attraction-dialog {
+        padding: 1.75rem;
+    }
+
+    .dialog-information {
+        grid-template-columns: minmax(100px, 1fr) minmax(0, 2fr);
+        gap: 0.75rem 1rem;
+    }
+
+    .dialog-information dd {
+        margin: 0;
+    }
+
+    #dialog-content > .button {
+        align-self: flex-start;
+        width: auto;
+    }
+}
+
+@media screen and (min-width: 900px) {
+    .explore-main {
+        padding: 2.5rem 2rem 3rem;
+    }
+
+    .page-intro {
+        padding: 2.5rem;
+    }
+
+    .explore-section {
+        margin-top: 2.5rem;
+    }
+
+    .filter-panel {
+        grid-template-columns:
+            minmax(0, 1fr)
+            minmax(0, 1fr)
+            minmax(0, 1.6fr);
+        align-items: end;
+        gap: 1.25rem;
+    }
+
+    .filter-actions {
+        grid-column: auto;
+    }
+
+    .filter-actions .button {
+        padding: 0.65rem 0.75rem;
+        font-size: 0.8rem;
+    }
+
+    .attractions-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .attraction-content h3 {
+        font-size: 1.2rem;
+    }
+
+    .attraction-content {
+        gap: 0.85rem;
+    }
+
+    .dialog-header {
+        margin-bottom: 1.25rem;
+    }
+
+    #dialog-content {
+        gap: 1.25rem;
+    }
+
+    .dialog-description {
+        font-size: 1rem;
+    }
+}
+
+@media screen and (min-width: 1200px) {
+    .page-intro {
+        padding: 3rem;
+    }
+
+    .filter-panel {
+        padding: 1.75rem;
+        gap: 1.5rem;
+    }
+
+    .attractions-grid {
+        gap: 2rem;
+    }
+
+    .attraction-content h3 {
+        font-size: 1.25rem;
+    }
+
+    .attraction-admission {
+        font-size: 0.9rem;
+    }
+
+    .details-button {
+        font-size: 0.9rem;
+    }
+}
+
+@media screen and (min-width: 900px) and (hover: hover) and (pointer: fine) {
+    .attraction-card {
+        transition: transform 0.25s ease,
+            box-shadow 0.25s ease;
+    }
+
+    .attraction-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 20px rgba(32, 33, 36, 0.12);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .attraction-card {
+        transition: none;
+    }
+
+    .attraction-card:hover {
+        transform: none;
+    }
+}
+
+
+
+@media screen and (min-width: 641px) {
+    .plan-main,
+    .results-main {
+        padding: 2rem 1.5rem 3rem;
+    }
+
+    .planner-layout,
+    .results-layout {
+        gap: 1.75rem;
+        margin-top: 2.5rem;
+    }
+
+    .planner-section,
+    .estimate-card,
+    .travel-tips,
+    .trip-summary,
+    .budget-summary {
+        padding: 1.75rem;
+    }
+
+    .planner-section h2,
+    .estimate-card h2,
+    .travel-tips h2,
+    .trip-summary h2,
+    .budget-summary h2 {
+        font-size: 1.5rem;
+    }
+
+    .form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.5rem;
+    }
+
+    #trip-form fieldset {
+        padding: 1.25rem;
+    }
+
+    .destination-options {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .checkbox-option {
+        flex: 1 1 120px;
+    }
+
+    .form-actions,
+    .results-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .form-actions .button,
+    .results-actions .button {
+        flex: 1 1 180px;
+        width: auto;
+    }
+
+    .estimate-breakdown {
+        font-size: 0.9rem;
+        gap: 1rem;
+    }
+
+    .budget-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .summary-list {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+        gap: 0;
+    }
+
+    .summary-list dt,
+    .summary-list dd {
+        margin: 0;
+        padding: 0.85rem 0;
+        border-bottom: 1px solid var(--background);
+        overflow-wrap: anywhere;
+    }
+
+    .summary-list dt {
+        padding-right: 1rem;
+    }
+
+    .summary-list dt:last-of-type,
+    .summary-list dd:last-child {
+        border-bottom: 0;
+        padding-bottom: 0;
+    }
+
+    .travel-tips .button {
+        width: auto;
+    }
+
+    .selected-destinations {
+        margin-top: 2.5rem;
+    }
+
+    .selected-destinations .destination-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media screen and (min-width: 900px) {
+    .plan-main,
+    .results-main {
+        padding: 2.5rem 2rem 3rem;
+    }
+
+    .planner-layout {
+        grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+        gap: 2rem;
+    }
+
+    .results-layout {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2rem;
+    }
+
+    .planner-section,
+    .estimate-card,
+    .travel-tips,
+    .trip-summary,
+    .budget-summary {
+        padding: 1.5rem;
+    }
+
+    .planner-sidebar {
+        position: sticky;
+        top: 1.5rem;
+    }
+
+    .form-group input,
+    .form-group select {
+        font-size: 0.9rem;
+    }
+
+    .form-group label {
+        font-size: 0.9rem;
+    }
+
+    #trip-form legend {
+        font-size: 1rem;
+    }
+
+    .form-instructions,
+    .estimate-description {
+        font-size: 0.95rem;
+    }
+
+    .estimate-breakdown {
+        grid-template-columns: minmax(0, 1fr) minmax(0, auto);
+        font-size: 0.85rem;
+    }
+
+    .estimate-breakdown dd {
+        overflow-wrap: anywhere;
+    }
+
+    .estimate-total {
+        padding: 1.5rem 1rem;
+    }
+
+    #estimate-total,
+    #result-total {
+        font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+    }
+
+    .summary-list dt,
+    .summary-list dd {
+        font-size: 0.9rem;
+    }
+
+    .budget-metric {
+        padding: 0.85rem;
+    }
+
+    .budget-metric p {
+        font-size: 1.1rem;
+    }
+
+    .selected-destinations {
+        margin-top: 3rem;
+    }
+
+    .selected-destinations .destination-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .results-actions {
+        justify-content: center;
+        margin-top: 2.5rem;
+    }
+
+    .results-actions .button {
+        flex: 0 1 auto;
+    }
+}
+
+@media screen and (min-width: 1200px) {
+    .planner-layout,
+    .results-layout {
+        gap: 2.5rem;
+    }
+
+    .planner-section,
+    .estimate-card,
+    .travel-tips,
+    .trip-summary,
+    .budget-summary {
+        padding: 2rem;
+    }
+
+    #trip-form {
+        gap: 1.75rem;
+    }
+
+    #trip-form fieldset {
+        padding: 1.5rem;
+    }
+
+    .estimate-breakdown {
+        font-size: 0.95rem;
+    }
+
+    .budget-metric {
+        padding: 1.25rem;
+    }
+
+    .budget-metric p {
+        font-size: 1.3rem;
+    }
+
+    .form-actions .button {
+        flex: 0 1 auto;
+    }
+}
+
+
+@media screen and (min-width: 641px) {
+    .attributions-main {
+        padding: 2rem 1.5rem 3rem;
+    }
+
+    .attributions-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.5rem;
+        margin-top: 2.5rem;
+    }
+
+    .attribution-section {
+        padding: 1.5rem;
+    }
+
+    .attribution-section h2 {
+        font-size: 1.4rem;
+    }
+
+    .attributions-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .attributions-actions .button {
+        width: auto;
+        flex: 0 1 auto;
+    }
+}
+
+@media screen and (min-width: 900px) {
+    .attributions-main {
+        padding: 2.5rem 2rem 3rem;
+    }
+
+    .attributions-grid {
+        gap: 2rem;
+        margin-top: 3rem;
+    }
+
+    .attribution-section {
+        padding: 2rem;
+        gap: 1.25rem;
+    }
+
+    .attribution-section h2 {
+        font-size: 1.5rem;
+    }
+
+    .attribution-section p {
+        font-size: 0.95rem;
+    }
+
+    .source-list a {
+        font-size: 0.95rem;
+    }
+
+    .source-list p {
+        font-size: 0.9rem;
+    }
+
+    .attributions-actions {
+        margin-top: 2.5rem;
+        gap: 1rem;
+    }
+}
+
+@media screen and (min-width: 1200px) {
+    .attributions-grid {
+        gap: 2.5rem;
+    }
+
+    .attribution-section {
+        padding: 2.25rem;
+    }
+
+    .attribution-section h2 {
+        font-size: 1.6rem;
+    }
+}
