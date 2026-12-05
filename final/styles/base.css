@@ -1,4 +1,3 @@
-
 :root {
     --primary: #193B70;
     --accent: #B91C1C;
@@ -95,8 +94,10 @@ button {
     font-family: var(--font-japanese);
 }
 
-[hidden] {
-    display: none !important;
+#results-error[hidden],
+#results-content[hidden],
+#budget-comparison[hidden] {
+    display: none;
 }
 
 .skip-link {
